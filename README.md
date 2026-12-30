@@ -201,6 +201,9 @@ a Docker build: a syntax error in a definition (ruby-build sources these, so a s
 is a build failure), and an `install_package` URL with no `#sha256` (ruby-build silently
 skips verification when the checksum is missing).
 
+It also scans the git history for secrets with gitleaks, which `bin/setup` installs with
+mise.
+
 Sign-off needs the extension:
 
 ```bash

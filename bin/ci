@@ -211,6 +211,16 @@ lint_shellcheck() {
   fi
 }
 
+# --- Secrets ----------------------------------------------------------------
+lint_secrets() {
+  heading "Secrets" "gitleaks over the git history"
+  if gitleaks git --no-banner --redact --verbose --log-opts='--diff-merges=first-parent HEAD'; then
+    pass "git history"
+  else
+    fail "gitleaks"
+  fi
+}
+
 # --- Build matrix -----------------------------------------------------------
 build_matrix() {
   heading "Builds" "test/build ${*:-all}"
@@ -252,6 +262,7 @@ main() {
   lint_checksums
   lint_tests
   lint_shellcheck
+  lint_secrets
 
   local partial=false
   case "${1:-}" in
